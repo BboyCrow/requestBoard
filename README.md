@@ -1,6 +1,6 @@
 # RequestBoard
 
-A shared notice board for Minecraft servers (Fabric — Minecraft **1.21.1**, **1.21.11** and **26.3**). Players post **announcements**, **services** and **harvest requests**. Others browse them, accept them and get rewarded.
+A shared notice board for Minecraft servers (Fabric — Minecraft **1.21.1**, **1.21.11**, **26.3** and **26.4**). Players post **announcements**, **services** and **harvest requests**. Others browse them, accept them and get rewarded.
 
 *Un tableau d'affichage partagé pour serveur Minecraft : chaque joueur publie ses annonces, services et demandes de récolte, et les autres les acceptent.*
 
@@ -83,7 +83,7 @@ F   F     B = book and quill
 
 ## Installation
 
-Pick the jar matching your Minecraft version: `requestboard-<version>+1.21.1.jar`, `+1.21.11.jar` or `+26.3.jar`.
+Pick the jar matching your Minecraft version: `requestboard-<version>+1.21.1.jar`, `+1.21.11.jar`, `+26.3.jar` or `+26.4.jar`.
 It needs Fabric Loader ≥ 0.20.1 and Fabric API, and must be installed on **the server and every client**.
 
 On 1.21.1 there is no pale oak, so that board variant isn't available.
@@ -97,11 +97,13 @@ version-specific code sits in `//? if >=26.1 { ... }` comment blocks, and `src/`
 ```bash
 ./gradlew build                          # jars for every version in versions/<mc>/build/libs/
 ./gradlew :1.21.1:runClient              # dev client for one version
-./gradlew :26.3:runClientGameTest        # automated UI test (1.21.11 and 26.3), screenshots in versions/<mc>/build/run/clientGameTest
+./gradlew :26.3:runClientGameTest        # automated UI test (1.21.11, 26.3 and 26.4), screenshots in versions/<mc>/build/run/clientGameTest
 REQUESTBOARD_LANG=en_us ./gradlew :26.3:runClientGameTest   # same test with the game in English (default: fr_fr)
 REQUESTBOARD_GALLERY=1 ./gradlew :26.3:runClientGameTest    # also takes the Modrinth gallery screenshots (1920x1080, English)
 python tools/generate_assets.py          # regenerates models, textures and the per-version data in generated/<mc>/ (needs Pillow)
 ```
+
+On 26.4 the test runs on Vulkan, the game's default; set `REQUESTBOARD_GRAPHICS=opengl` to run it on OpenGL.
 
 Check UI changes in **both English and French**: French strings are often longer.
 

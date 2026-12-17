@@ -56,7 +56,11 @@ public class RequestBoardClientTest implements FabricClientGameTest {
 			mc.reloadResourcePacks();
 		});
 		ctx.waitTicks(100);
-		ctx.runOnClient(mc -> mc.getWindow().setWindowed(1280, 720));
+		ctx.runOnClient(mc -> {
+			if (mc.getWindow().getScreenWidth() != 1280 || mc.getWindow().getScreenHeight() != 720) {
+				mc.getWindow().setWindowed(1280, 720);
+			}
+		});
 		ctx.waitTicks(10);
 
 		try (TestSingleplayerContext sp = ctx.worldBuilder().create()) {
@@ -460,13 +464,17 @@ public class RequestBoardClientTest implements FabricClientGameTest {
 			ctx.waitTicks(3);
 
 			// ---- /requestboard is for operators only.
+			// Runs the real command: a reload puts back the saved value, a refused one leaves ours.
 			boolean[] perms = server.computeOnServer(s -> {
-				var node = s.getCommands().getDispatcher().getRoot().getChild("requestboard");
 				var source = s.createCommandSourceStack();
-				return new boolean[] {
-					node.canUse(source.withPermission(net.minecraft.server.permissions.PermissionSet.NO_PERMISSIONS)),
-					node.canUse(source)
-				};
+				int saved = io.github.bboycrow.requestboard.config.RBConfig.get().maxTitleLength;
+				io.github.bboycrow.requestboard.config.RBConfig.get().maxTitleLength = saved + 1;
+				s.getCommands().performPrefixedCommand(
+					source.withPermission(net.minecraft.server.permissions.PermissionSet.NO_PERMISSIONS), "requestboard reload");
+				boolean withoutRights = io.github.bboycrow.requestboard.config.RBConfig.get().maxTitleLength == saved;
+				s.getCommands().performPrefixedCommand(source, "requestboard reload");
+				boolean withRights = io.github.bboycrow.requestboard.config.RBConfig.get().maxTitleLength == saved;
+				return new boolean[] {withoutRights, withRights};
 			});
 			check(!perms[0], "/requestboard is usable without operator rights");
 			check(perms[1], "/requestboard is not usable by operators");

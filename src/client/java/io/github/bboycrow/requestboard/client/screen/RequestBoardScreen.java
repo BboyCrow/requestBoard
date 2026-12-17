@@ -1095,12 +1095,26 @@ public class RequestBoardScreen extends Screen {
 	}
 
 	private void playClick() {
+		//? if >=26.4 {
+		/*this.minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK));
+		*///?} else
 		this.minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F));
 	}
 
 	// ------------------------------------------------------------------ rendering
 
-	//? if >=26.1 {
+	//? if >=26.4 {
+	/*@Override
+	public void extractBackground(GuiGraphicsExtractor graphics) {
+		this.extractTransparentBackground(graphics);
+	}
+
+	@Override
+	public void extractRenderState(GuiGraphicsExtractor graphics) {
+		this.renderContent(new Gfx(graphics), graphics.mouseX(), graphics.mouseY());
+		super.extractRenderState(graphics);
+	}
+	*///?} elif >=26.1 {
 	@Override
 	public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
 		this.extractTransparentBackground(graphics);

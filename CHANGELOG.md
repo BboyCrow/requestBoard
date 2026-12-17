@@ -6,6 +6,8 @@ Each release ships one jar per Minecraft version: `requestboard-<version>+<minec
 
 ## [1.1.0] - 2026-11-06
 
+*2026-12-17: added a build for Minecraft 26.4 (`requestboard-1.1.0+26.4.jar`), with the same features as the other versions.*
+
 ### Added
 - **Edit a request.** The creator gets an *Edit* button in the request view to change the category, title, details, objective, reward and time limit (add, change or remove it). When item rewards are replaced, the old ones go back to the creator. Participants are told in chat.
 - **Text rewards.** The *Reward* section has *Items* and *Text* tabs: a request can promise a short written reward ("a house built for you") alongside or instead of items. It is shown on the card and in the request view, and handed over in person.

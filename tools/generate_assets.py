@@ -320,6 +320,8 @@ MC_VERSIONS = {
                 "adv_background": "minecraft:block/spruce_planks", "icon_data": "strings"},
     "26.3": {"ingredients": "ids", "loot": "modifiers", "item_models": "items",
              "adv_background": "minecraft:block/spruce_planks", "icon_data": "strings"},
+    "26.4": {"ingredients": "ids", "loot": "modifiers", "item_models": "items",
+             "adv_background": "minecraft:block/spruce_planks", "icon_data": "strings"},
 }
 
 

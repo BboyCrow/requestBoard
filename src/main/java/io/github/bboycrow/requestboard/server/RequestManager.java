@@ -717,6 +717,11 @@ public final class RequestManager {
 		}
 	}
 
+	/** Some sounds became holders in 26.4. */
+	private static void playSound(ServerPlayer player, Holder<SoundEvent> sound) {
+		playSound(player, sound.value());
+	}
+
 	private static void playSound(ServerPlayer player, SoundEvent sound) {
 		if (config().playSounds) {
 			player.level().playSound(null, player.blockPosition(), sound, SoundSource.PLAYERS, 0.7F, 1.0F);

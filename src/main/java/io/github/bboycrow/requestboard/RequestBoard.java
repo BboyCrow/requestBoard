@@ -31,6 +31,10 @@ import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
+//? if >=26.4 {
+/*import net.minecraft.commands.CommandPermissionLevels;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
+*///?} else
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
@@ -53,6 +57,9 @@ public class RequestBoard implements ModInitializer {
 			.mapColor(MapColor.WOOD)
 			.instrument(NoteBlockInstrument.BASS)
 			.strength(2.0F, 3.0F)
+			//? if >=26.4 {
+			/*.sound(BlockSoundSets.WOOD)
+			*///?} else
 			.sound(SoundType.WOOD)
 			.noOcclusion()
 			.ignitedByLava()));
@@ -120,7 +127,9 @@ public class RequestBoard implements ModInitializer {
 
 		CommandRegistrationCallback.EVENT.register((dispatcher, buildContext, selection) -> dispatcher.register(
 			Commands.literal(MOD_ID)
-				//? if >=1.21.11 {
+				//? if >=26.4 {
+				/*.requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS))
+				*///?} elif >=1.21.11 {
 				.requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
 				//?} else
 				/*.requires(source -> source.hasPermission(Commands.LEVEL_GAMEMASTERS))*/

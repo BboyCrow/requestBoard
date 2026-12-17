@@ -19,7 +19,9 @@ import net.minecraft.client.gui.components.PlayerFaceExtractor;
 /*import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.PlayerFaceRenderer;
 *///?}
-//? if >=1.21.6
+//? if >=26.4 {
+/*import net.minecraft.client.gui.GuiPipeline;
+*///?} elif >=1.21.6
 import net.minecraft.client.renderer.RenderPipelines;
 
 /**
@@ -62,7 +64,9 @@ public final class Gfx {
 
 	/** Draws a whole texture of size texW x texH, stretched to w x h. */
 	public void blit(Identifier texture, int x, int y, int w, int h, int texW, int texH) {
-		//? if >=1.21.6 {
+		//? if >=26.4 {
+		/*this.raw.blit(GuiPipeline.TEXTURED, texture, x, y, 0, 0, w, h, texW, texH, texW, texH);
+		*///?} elif >=1.21.6 {
 		this.raw.blit(RenderPipelines.GUI_TEXTURED, texture, x, y, 0, 0, w, h, texW, texH, texW, texH);
 		//?} else {
 		/*// Text and fills are batched and drawn later; flush them so this image lands on top, in drawing order.

@@ -36,6 +36,15 @@ if (clientGameTests) {
             eula = true
         }
     }
+
+    // 26.4 renders with Vulkan by default, and resizing the window can lose the GPU device there (also without
+    // this mod), so the test window is opened at its final size. REQUESTBOARD_GRAPHICS=opengl|vulkan picks one.
+    if (sc.current.parsed >= "26.4") {
+        loom.runs.named("clientGameTest") {
+            programArgs("--width", "1280", "--height", "720")
+            System.getenv("REQUESTBOARD_GRAPHICS")?.let { programArgs("--graphicsBackend", it) }
+        }
+    }
 }
 
 // JSON data whose format changed between versions (recipes, loot tables, item models, advancements),
